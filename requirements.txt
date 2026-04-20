@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+celery
+redis
+ultralytics
+supervision
+opencv-python
+pandas
+gdown
+python-multipart
