@@ -1,6 +1,7 @@
 fastapi
 uvicorn
-celery
+celery[sqla]
+sqlalchemy
 redis
 ultralytics
 supervision

@@ -21,9 +21,11 @@ app.add_middleware(
 # Storage paths
 UPLOAD_DIR = "static/uploads"
 OUTPUT_DIR = "static/outputs"
+STORAGE_DIR = "storage"
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(STORAGE_DIR, exist_ok=True)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 

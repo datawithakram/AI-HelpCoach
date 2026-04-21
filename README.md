@@ -1,96 +1,50 @@
-# AI-HelpCoach ⚽
+# ⚽ AI Football Analyst Platform
 
-A powerful AI-driven SaaS backend and dashboard for automated football video and image analytics. It leverages state-of-the-art computer vision models to track players, identify teams, locate the ball, and project real-world coordinates onto a 2D radar view.
+This platform is designed specifically for football analysts and coaches who want to use state-of-the-art AI to track players, identify teams, and generate tactical data without needing technical expertise in Docker or coding.
 
-## 🚀 Features
+---
 
-- **Entity Detection:** High-accuracy tracking of players, referees, goalkeepers, and the ball using custom YOLOv8 models.
-- **Team Classification:** Automatic clustering of players into teams based on jersey colors using SigLIP.
-- **Tactical Radar (Pitch Registration):** Maps players from 2D video coordinates to an interactive 2D pitch view.
-- **Data Scraping:** Generates structured analytics reports in **JSON** and **CSV** formats containing bounding boxes, pitch coordinates, and confidence scores.
-- **Asynchronous Processing:** Powered by Celery & Redis to handle large video files seamlessly in the background without blocking the API.
-- **Modern UI:** Built with Next.js featuring a sleek dark-themed dashboard, drag-and-drop file uploads, and a tactical video player.
+## ⚡ Easy Start (Windows)
 
-## 📂 Project Structure
+We have simplified the setup so you can start analyzing your matches in just two steps.
 
-- `app/`: FastAPI application handling file uploads, processing endpoints, and status polling.
-- `worker/`: Celery tasks and AI inference logic (`inference.py` contains the core computer vision pipeline).
-- `frontend/`: Next.js web application for the user dashboard.
-- `models/`: Directory for placing the custom PyTorch (`.pt`) model weights. **(Not included in Git for privacy/size)**
-- `static/`: Contains `uploads/` for raw user inputs and `outputs/` for the annotated videos and data files. **(Not included in Git)**
-- `sports-repo/`: Underlying computer vision utilities and configurations.
-- `scripts/`: Utility scripts (e.g., batch processing for creating datasets from folders of images).
+### 1. Initial Setup
+Double-click on **`setup.bat`**. 
+*This will automatically install everything needed for the AI and the dashboard.*
+
+### 2. Run the Platform
+Double-click on **`run.bat`**. 
+*This will open three windows: the API server, the AI worker, and the visual dashboard. Keep them open while you use the app.*
+
+**Go to your browser and open:**
+👉 **http://localhost:3000**
+
+---
+
+## 📂 Preparation (Important)
+
+Before running the platform, ensure you have your AI models ready. Place these three files inside the `models/` folder:
+
+1.  `football-player-detection.pt` (Tracks all players)
+2.  `football-pitch-detection.pt` (Identifies the field lines)
+3.  `football-ball-detection.pt` (Tracks the ball)
+
+---
+
+## 🚀 Key Features for Coaches
+
+- **Automatic Team Detection:** The AI automatically groups players into two teams based on their jersey colors.
+- **Tactical Radar:** See the real-time position of players on a 2D mini-map (radar).
+- **Data Export:** Download your match data in **Excel (CSV)** or **JSON** formats for deeper tactical study.
+- **Video & Image Support:** Upload recorded matches or single photos for instant analysis.
+
+---
 
 ## 🛠️ Prerequisites
 
-- **Python 3.10+**
-- **Node.js 18+**
-- **Redis Server** (for Celery message brokering)
-
-## 📦 Setup & Installation
-
-### 1. Install Backend Dependencies
-Clone the repository and install the Python packages:
-```bash
-git clone https://github.com/datawithakram/AI-HelpCoach.git
-cd AI-HelpCoach
-pip install -r requirements.txt
-pip install -e sports-repo
-```
-
-### 2. Download Models
-Place your custom trained YOLO weights inside the `models/` directory or at the root of the project:
-- `football-player-detection.pt`
-- `football-pitch-detection.pt`
-- `football-ball-detection.pt`
-
-*(Note: These files are ignored by Git to keep your models private.)*
-
-### 3. Setup Redis
-Ensure you have Redis installed and running on your system, or use Docker:
-```bash
-docker-compose up -d redis
-```
-
-### 4. Install Frontend Dependencies
-Navigate to the frontend folder and install NPM packages:
-```bash
-cd frontend
-npm install
-```
-
-## 🏃‍♂️ Running the Application
-
-To start the full platform, you need three separate terminal windows:
-
-**Terminal 1: Start the Backend (FastAPI)**
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-**Terminal 2: Start the AI Worker (Celery)**
-```bash
-# On Windows (use gevent or solo pool)
-celery -A worker.tasks worker --loglevel=info -P gevent
-
-# On Linux/Mac
-celery -A worker.tasks worker --loglevel=info --concurrency=1
-```
-
-**Terminal 3: Start the UI (Next.js)**
-```bash
-cd frontend
-npm run dev
-```
-
-Visit **http://localhost:3000** in your browser. Drag and drop a football video or image to begin analysis!
-
-## 📊 Using the Results
-
-Once your file is uploaded and processed through the dashboard:
-1. **View Annotations:** The annotated video or image is viewable directly in the UI.
-2. **Download Data:** Click to download the raw data in CSV or JSON.
-3. **Analyze Data:** The data includes frame-by-frame bounding boxes (`x1`, `y1`, `x2`, `y2`), class IDs, team assignments, and radar coordinates (`pitch_x`, `pitch_y`).
+If you don't have these installed, please download them first:
+- [Download Python 3.10+](https://www.python.org/downloads/)
+- [Download Node.js 18+](https://nodejs.org/en/download/)
 
 ---
-*Built by [Akram](https://github.com/datawithakram)*
+*Developed by [Akram](https://github.com/datawithakram) for the football community.*

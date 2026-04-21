@@ -3,8 +3,9 @@ from celery import Celery
 from .inference import SoccerAnalytics, process_image
 
 # Celery Configuration
-CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6373/0')
-CELERY_RESULT_BACKEND = os.environ.get('CELERY_RESULT_BACKEND', 'redis://localhost:6373/0')
+# Use SQLite for broker and result backend to avoid Redis dependency on Windows
+CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'sqla+sqlite:///storage/celery_broker.sqlite')
+CELERY_RESULT_BACKEND = os.environ.get('CELERY_RESULT_BACKEND', 'db+sqlite:///storage/celery_results.sqlite')
 
 celery_app = Celery('worker', broker=CELERY_BROKER_URL, backend=CELERY_RESULT_BACKEND)
 
